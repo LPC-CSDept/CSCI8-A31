@@ -1,0 +1,237 @@
+CSCI 8 - Assignment 3-1: Your Shopping List in a Database
+ANSWER SHEET
+
+Name:
+
+==================================================
+HOW TO FILL THIS SHEET
+==================================================
+1. For each Step below, copy the SQL into the left box of SQLite Fiddle
+   (https://sqlite.org/fiddle/) and click Run.
+2. Put the result under "Your Output" for that Step. Both ways are fine;
+   you choose, Step by Step:
+   a) Copy and paste: in the right box, select the result table (from the
+      first corner to the last corner), copy it, and paste it here.
+      The table may look uneven or broken into several lines in your
+      editor. That is fine. Do not fix the lines. Just copy and paste.
+   b) Screenshot: take a picture of the result, name it A3-1-stepN.png
+      (for example A3-1-step3.png), write "see A3-1-step3.png" here,
+      and upload the picture together with this sheet.
+3. Save this file as plain text (UTF-8).
+
+--------------------------------------------------
+EXAMPLE (from a different table, only to show what to copy)
+--------------------------------------------------
+SQL:
+
+SELECT * FROM contacts;
+
+--- Your Output ---
+╭──┬──────────┬─────────┬────────────┬─────────────────────────┬─────────────╮
+│id│first_name│last_name│   phone    │          email          │    city     │
+╞══╪══════════╪═════════╪════════════╪═════════════════════════╪═════════════╡
+│ 1│Jordan    │Smith    │510-555-0101│jordan.smith@example.com │Hayward      │
+│ 2│Maria     │Lopez    │510-555-0102│maria.lopez@example.com  │Oakland      │
+│ 3│Kevin     │Chen     │510-555-0103│kevin.chen@example.com   │Fremont      │
+│ 4│Aisha     │Patel    │510-555-0104│aisha.patel@example.com  │Hayward      │
+│ 5│Daniel    │Nguyen   │510-555-0105│daniel.nguyen@example.com│Castro Valley│
+│ 6│Sofia     │Garcia   │510-555-0106│sofia.garcia@example.com │Oakland      │
+│ 7│Ethan     │Brown    │510-555-0107│ethan.brown@example.com  │San Leandro  │
+│ 8│Grace     │Kim      │510-555-0108│grace.kim@example.com    │Hayward      │
+╰──┴──────────┴─────────┴────────────┴─────────────────────────┴─────────────╯
+
+
+==================================================
+PART A: Do Assignment 1-4 again, in a database
+==================================================
+
+==================================================
+Step 1. Make the shopping list table
+==================================================
+SQL:
+
+CREATE TABLE shopping_list (
+  id       INTEGER PRIMARY KEY,
+  item     TEXT NOT NULL,
+  price    REAL NOT NULL,
+  quantity INTEGER NOT NULL
+);
+
+INSERT INTO shopping_list (item, price, quantity) VALUES
+  ('Laptop',            650, 1),
+  ('Mouse',              25, 1),
+  ('Keyboard',           45, 1),
+  ('USB drive (64 GB)',  12, 3),
+  ('Headphones',         40, 1),
+  ('Laptop bag',         35, 1);
+
+SELECT * FROM shopping_list;
+
+--- Your Output (copy the result table and paste it here) ---
+
+
+
+==================================================
+Step 2. Show the whole table
+==================================================
+SQL:
+
+SELECT * FROM shopping_list;
+
+--- Your Output (copy the result table and paste it here) ---
+
+
+
+==================================================
+Step 3. Total = Price x Quantity
+==================================================
+SQL:
+
+SELECT item, price, quantity, price * quantity AS total FROM shopping_list;
+
+--- Your Output (copy the result table and paste it here) ---
+
+
+
+==================================================
+Step 4. Add up Price and Quantity
+==================================================
+SQL:
+
+SELECT SUM(price), SUM(quantity) FROM shopping_list;
+
+--- Your Output (copy the result table and paste it here) ---
+
+
+
+==================================================
+Step 5. Total, average and largest of Total
+==================================================
+SQL:
+
+SELECT SUM(price * quantity), AVG(price * quantity), MAX(price * quantity) FROM shopping_list;
+
+--- Your Output (copy the result table and paste it here) ---
+
+
+
+==================================================
+PART B: Things the spreadsheet in 1-4 did not do
+==================================================
+
+==================================================
+Step 6. Sort: most expensive first
+==================================================
+SQL:
+
+SELECT item, price * quantity AS total FROM shopping_list ORDER BY total DESC;
+
+--- Your Output (copy the result table and paste it here) ---
+
+
+
+==================================================
+Step 7. Pick rows by a condition: items over $40
+==================================================
+SQL:
+
+SELECT * FROM shopping_list WHERE price > 40;
+
+--- Your Output (copy the result table and paste it here) ---
+
+
+
+==================================================
+Step 8. Count the items
+==================================================
+SQL:
+
+SELECT COUNT(*) FROM shopping_list;
+
+--- Your Output (copy the result table and paste it here) ---
+
+
+
+==================================================
+Step 9. Add 10 items at once
+==================================================
+SQL:
+
+INSERT INTO shopping_list (item, price, quantity) VALUES
+  ('Monitor',       150, 1),
+  ('Webcam',         45, 1),
+  ('Desk lamp',      30, 1),
+  ('Mouse pad',      10, 2),
+  ('HDMI cable',      8, 2),
+  ('USB hub',        20, 1),
+  ('Laptop stand',   28, 1),
+  ('Phone charger',  18, 1),
+  ('Microphone',     60, 1),
+  ('Notebook',        3, 5);
+
+SELECT COUNT(*) FROM shopping_list;
+
+SELECT SUM(price * quantity), AVG(price * quantity), MAX(price * quantity) FROM shopping_list;
+
+--- Your Output (copy both result tables and paste them here) ---
+
+
+
+==================================================
+Step 10. Change many items at once: a 10% sale
+==================================================
+SQL:
+
+UPDATE shopping_list SET price = price * 0.9 WHERE price < 50;
+
+SELECT * FROM shopping_list;
+
+--- Your Output (copy the result table and paste it here) ---
+
+
+
+==================================================
+Step 11. Delete many items at once: items under $10
+==================================================
+SQL:
+
+DELETE FROM shopping_list WHERE price < 10;
+
+SELECT COUNT(*) FROM shopping_list;
+
+--- Your Output (copy the result table and paste it here) ---
+
+
+
+==================================================
+Step 12. Save your database
+==================================================
+Click Download DB in SQLite Fiddle and rename the file A3-1-shopping.db.
+Nothing to paste here.
+
+
+==================================================
+Step 13. Three questions (two or three sentences each)
+==================================================
+Question 1. In Step 3 the database worked out Total for every row with one
+line. How did you do the same in Assignment 1-4, and what is one good thing
+about each way?
+
+Your answer:
+
+
+
+Question 2. In Step 9 the totals from Step 5 changed even though you did not
+edit them. Why?
+
+Your answer:
+
+
+
+Question 3. Steps 10 and 11 changed or deleted many rows with one command.
+Name one real place, such as a store, a school or a job, where that would
+save time, and say how.
+
+Your answer:
+
+
