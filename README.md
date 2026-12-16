@@ -2,7 +2,7 @@
 
 Your Excel shopping list from Assignment 1-4 goes into a database. Then you **read** it
 (the table does not change) and **change** it (the table changes). Every arrow carries its
-Step number and the SQL that does it; every box is the result you should see.
+Step number and the SQL that does it; every box says what comes out.
 
 - Answer sheet to download and fill in: **[A3-1-answer-sheet.txt](A3-1-answer-sheet.txt)**
   (open it, then click the **Download raw file** button at the top right).
@@ -21,13 +21,13 @@ Step number and the SQL that does it; every box is the result you should see.
                                                   │
    READ: the table does not change                │
    ┌──────────────────────────────────────────────┤
-   ├─ Step 2  SELECT *                      ─────▶ [ the whole table ]
-   ├─ Step 3  price * quantity AS total     ─────▶ [ Total per row ]
-   ├─ Step 4  SUM(price), SUM(quantity)     ─────▶ [ 807 | 8 ]
-   ├─ Step 5  SUM / AVG / MAX of total      ─────▶ [ 831 | 138.5 | 650 ]
-   ├─ Step 6  ORDER BY total DESC           ─────▶ [ sorted, largest first ]
-   ├─ Step 7  WHERE price > 40              ─────▶ [ Laptop, Keyboard ]
-   └─ Step 8  COUNT(*)                      ─────▶ [ 6 ]
+   ├─ Step 2  SELECT *                      ─────▶ [ the whole table, 6 rows ]
+   ├─ Step 3  price * quantity AS total     ─────▶ [ a Total for every row ]
+   ├─ Step 4  SUM(price), SUM(quantity)     ─────▶ [ two sums ]
+   ├─ Step 5  SUM / AVG / MAX of total      ─────▶ [ total, average, largest ]
+   ├─ Step 6  ORDER BY total DESC           ─────▶ [ the list, largest first ]
+   ├─ Step 7  WHERE price > (your number)   ─────▶ [ only the rows you picked ]
+   └─ Step 8  COUNT(*)                      ─────▶ [ how many rows ]
 
    CHANGE: the table itself changes
 ┌──────────────┐ Step 9  INSERT 10 rows            ┌──────────────────────┐
@@ -35,7 +35,7 @@ Step number and the SQL that does it; every box is the result you should see.
 └──────────────┘                                   └──────────┬───────────┘
                  Step 10 UPDATE ... WHERE price < 50          ▼
                          (10% off)                 ┌──────────────────────┐
-                                                   │ 16 rows, 13 on sale  │
+                                                   │ 16 rows, some on sale│
                                                    └──────────┬───────────┘
                  Step 11 DELETE ... WHERE price < 10          ▼
                                                    ┌──────────────────────┐
@@ -47,10 +47,7 @@ Step number and the SQL that does it; every box is the result you should see.
                                                    └──────────────────────┘
 ```
 
-## Step by step: the SQL, then the result you should see
-
-Your table may look a little different when you paste it (spaces, line breaks). That is fine.
-The **values** must match.
+## Step by step: the SQL, then what you should see
 
 ### Step 1. Make the shopping list table (CHANGE: 0 → 6 rows)
 
@@ -66,124 +63,59 @@ INSERT INTO shopping_list (item, price, quantity) VALUES
   ('USB drive (64 GB)', 12, 3), ('Headphones', 40, 1), ('Laptop bag', 35, 1);
 SELECT * FROM shopping_list;
 ```
-```
-                    ▼
-╭────┬───────────────────┬───────┬──────────╮
-│ id │       item        │ price │ quantity │
-╞════╪═══════════════════╪═══════╪══════════╡
-│  1 │ Laptop            │ 650.0 │        1 │
-│  2 │ Mouse             │  25.0 │        1 │
-│  3 │ Keyboard          │  45.0 │        1 │
-│  4 │ USB drive (64 GB) │  12.0 │        3 │
-│  5 │ Headphones        │  40.0 │        1 │
-│  6 │ Laptop bag        │  35.0 │        1 │
-╰────┴───────────────────┴───────┴──────────╯
-```
+**You should see:** a table of 6 rows, `id` 1 to 6, from Laptop to Laptop bag: your 1-4 list.
 
 ### Step 2. Show the whole table (READ)
 
 ```sql
 SELECT * FROM shopping_list;
 ```
-```
-                    ▼
-the same 6 rows as Step 1
-```
+**You should see:** the same 6 rows as Step 1.
 
 ### Step 3. Total = Price x Quantity (READ)
 
 ```sql
 SELECT item, price, quantity, price * quantity AS total FROM shopping_list;
 ```
-```
-                    ▼
-╭───────────────────┬───────┬──────────┬───────╮
-│       item        │ price │ quantity │ total │
-╞═══════════════════╪═══════╪══════════╪═══════╡
-│ Laptop            │ 650.0 │        1 │ 650.0 │
-│ Mouse             │  25.0 │        1 │  25.0 │
-│ Keyboard          │  45.0 │        1 │  45.0 │
-│ USB drive (64 GB) │  12.0 │        3 │  36.0 │
-│ Headphones        │  40.0 │        1 │  40.0 │
-│ Laptop bag        │  35.0 │        1 │  35.0 │
-╰───────────────────┴───────┴──────────┴───────╯
-```
+**You should see:** a new `total` column. Laptop's total is 650; USB drive's is 36 (12 x 3).
 
 ### Step 4. Add up Price and Quantity (READ)
 
 ```sql
 SELECT SUM(price), SUM(quantity) FROM shopping_list;
 ```
-```
-                    ▼
-╭────────────┬───────────────╮
-│ SUM(price) │ SUM(quantity) │
-╞════════════╪═══════════════╡
-│      807.0 │             8 │
-╰────────────┴───────────────╯
-```
+**You should see:** one row, two numbers: 807 and 8.
 
 ### Step 5. Total, average and largest of Total (READ)
 
 ```sql
 SELECT SUM(price * quantity), AVG(price * quantity), MAX(price * quantity) FROM shopping_list;
 ```
-```
-                    ▼
-╭───────────────────────┬───────────────────────┬───────────────────────╮
-│ SUM(price * quantity) │ AVG(price * quantity) │ MAX(price * quantity) │
-╞═══════════════════════╪═══════════════════════╪═══════════════════════╡
-│                 831.0 │                 138.5 │                 650.0 │
-╰───────────────────────┴───────────────────────┴───────────────────────╯
-```
+**You should see:** one row, three numbers: 831, 138.5 and 650. The same as your 1-4 sheet.
 
 ### Step 6. Sort: most expensive first (READ)
 
 ```sql
 SELECT item, price * quantity AS total FROM shopping_list ORDER BY total DESC;
 ```
-```
-                    ▼
-╭───────────────────┬───────╮
-│       item        │ total │
-╞═══════════════════╪═══════╡
-│ Laptop            │ 650.0 │
-│ Keyboard          │  45.0 │
-│ Headphones        │  40.0 │
-│ USB drive (64 GB) │  36.0 │
-│ Laptop bag        │  35.0 │
-│ Mouse             │  25.0 │
-╰───────────────────┴───────╯
-```
+**You should see:** 6 rows, Laptop first and Mouse last.
 
-### Step 7. Pick rows by a condition: items over $40 (READ)
+### Step 7. Pick rows by a condition: YOU choose the price (READ)
 
 ```sql
-SELECT * FROM shopping_list WHERE price > 40;
+SELECT * FROM shopping_list WHERE price > ___;
 ```
-```
-                    ▼
-╭────┬──────────┬───────┬──────────╮
-│ id │   item   │ price │ quantity │
-╞════╪══════════╪═══════╪══════════╡
-│  1 │ Laptop   │ 650.0 │        1 │
-│  3 │ Keyboard │  45.0 │        1 │
-╰────┴──────────┴───────┴──────────╯
-```
+Replace `___` with a price you choose, for example `40`, then Run.
+
+**You should see:** only the items whose price is more than your number.
+With `40` you would get 2 rows. Try a number of your own and check the rows it gives.
 
 ### Step 8. Count the items (READ)
 
 ```sql
 SELECT COUNT(*) FROM shopping_list;
 ```
-```
-                    ▼
-╭──────────╮
-│ COUNT(*) │
-╞══════════╡
-│        6 │
-╰──────────╯
-```
+**You should see:** one number: 6.
 
 ### Step 9. Add 10 items at once (CHANGE: 6 → 16 rows)
 
@@ -197,65 +129,19 @@ SELECT * FROM shopping_list WHERE id > 6;
 SELECT COUNT(*) FROM shopping_list;
 SELECT SUM(price * quantity), AVG(price * quantity), MAX(price * quantity) FROM shopping_list;
 ```
-```
-                    ▼  the 10 new rows
-╭────┬───────────────┬───────┬──────────╮
-│ id │     item      │ price │ quantity │
-╞════╪═══════════════╪═══════╪══════════╡
-│  7 │ Monitor       │ 150.0 │        1 │
-│  8 │ Webcam        │  45.0 │        1 │
-│  9 │ Desk lamp     │  30.0 │        1 │
-│ 10 │ Mouse pad     │  10.0 │        2 │
-│ 11 │ HDMI cable    │   8.0 │        2 │
-│ 12 │ USB hub       │  20.0 │        1 │
-│ 13 │ Laptop stand  │  28.0 │        1 │
-│ 14 │ Phone charger │  18.0 │        1 │
-│ 15 │ Microphone    │  60.0 │        1 │
-│ 16 │ Notebook      │   3.0 │        5 │
-╰────┴───────────────┴───────┴──────────╯
-                    ▼  rows now
-╭──────────╮
-│ COUNT(*) │
-╞══════════╡
-│       16 │
-╰──────────╯
-                    ▼  the Step 5 numbers changed by themselves
-╭───────────────────────┬───────────────────────┬───────────────────────╮
-│ SUM(price * quantity) │ AVG(price * quantity) │ MAX(price * quantity) │
-╞═══════════════════════╪═══════════════════════╪═══════════════════════╡
-│                1233.0 │               77.0625 │                 650.0 │
-╰───────────────────────┴───────────────────────┴───────────────────────╯
-```
+**You should see:** three results.
+- the 10 new rows, `id` 7 to 16, from Monitor to Notebook;
+- the count: 16;
+- the Step 5 numbers again, now changed by themselves: total 1233, largest still 650.
 
-### Step 10. Change many items at once: a 10% sale (CHANGE: 13 prices)
+### Step 10. Change many items at once: a 10% sale (CHANGE)
 
 ```sql
 UPDATE shopping_list SET price = price * 0.9 WHERE price < 50;
 SELECT * FROM shopping_list;
 ```
-```
-                    ▼  every price under 50 is now 10% lower
-╭────┬───────────────────┬───────┬──────────╮
-│ id │       item        │ price │ quantity │
-╞════╪═══════════════════╪═══════╪══════════╡
-│  1 │ Laptop            │ 650.0 │        1 │   unchanged
-│  2 │ Mouse             │  22.5 │        1 │   25 → 22.5
-│  3 │ Keyboard          │  40.5 │        1 │   45 → 40.5
-│  4 │ USB drive (64 GB) │  10.8 │        3 │   12 → 10.8
-│  5 │ Headphones        │  36.0 │        1 │   40 → 36
-│  6 │ Laptop bag        │  31.5 │        1 │   35 → 31.5
-│  7 │ Monitor           │ 150.0 │        1 │   unchanged
-│  8 │ Webcam            │  40.5 │        1 │   45 → 40.5
-│  9 │ Desk lamp         │  27.0 │        1 │   30 → 27
-│ 10 │ Mouse pad         │   9.0 │        2 │   10 → 9
-│ 11 │ HDMI cable        │   7.2 │        2 │    8 → 7.2
-│ 12 │ USB hub           │  18.0 │        1 │   20 → 18
-│ 13 │ Laptop stand      │  25.2 │        1 │   28 → 25.2
-│ 14 │ Phone charger     │  16.2 │        1 │   18 → 16.2
-│ 15 │ Microphone        │  60.0 │        1 │   unchanged
-│ 16 │ Notebook          │   2.7 │        5 │    3 → 2.7
-╰────┴───────────────────┴───────┴──────────╯
-```
+**You should see:** all 16 rows. Every price under 50 is 10% lower (Mouse 25 → 22.5).
+Laptop, Monitor and Microphone keep their prices: they are not under 50.
 
 ### Step 11. Delete many items at once: items under $10 (CHANGE: 16 → 13 rows)
 
@@ -264,34 +150,10 @@ DELETE FROM shopping_list WHERE price < 10;
 SELECT * FROM shopping_list;
 SELECT COUNT(*) FROM shopping_list;
 ```
-```
-                    ▼  Mouse pad (9.0), HDMI cable (7.2) and Notebook (2.7) are gone
-╭────┬───────────────────┬───────┬──────────╮
-│ id │       item        │ price │ quantity │
-╞════╪═══════════════════╪═══════╪══════════╡
-│  1 │ Laptop            │ 650.0 │        1 │
-│  2 │ Mouse             │  22.5 │        1 │
-│  3 │ Keyboard          │  40.5 │        1 │
-│  4 │ USB drive (64 GB) │  10.8 │        3 │
-│  5 │ Headphones        │  36.0 │        1 │
-│  6 │ Laptop bag        │  31.5 │        1 │
-│  7 │ Monitor           │ 150.0 │        1 │
-│  8 │ Webcam            │  40.5 │        1 │
-│  9 │ Desk lamp         │  27.0 │        1 │
-│ 12 │ USB hub           │  18.0 │        1 │
-│ 13 │ Laptop stand      │  25.2 │        1 │
-│ 14 │ Phone charger     │  16.2 │        1 │
-│ 15 │ Microphone        │  60.0 │        1 │
-╰────┴───────────────────┴───────┴──────────╯
-                    ▼
-╭──────────╮
-│ COUNT(*) │
-╞══════════╡
-│       13 │
-╰──────────╯
-```
+**You should see:** 13 rows and the count 13. Three items are gone; after the sale their
+prices were under 10.
 
 ### Step 12. Save your database
 
 Click **Download DB** in SQLite Fiddle and rename the file `A3-1-shopping.db`.
-It holds the 13 rows above.
+It holds the 13 rows from Step 11.

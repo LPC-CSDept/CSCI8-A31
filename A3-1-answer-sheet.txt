@@ -131,11 +131,13 @@ SELECT item, price * quantity AS total FROM shopping_list ORDER BY total DESC;
 
 
 ==================================================
-Step 7. Pick rows by a condition: items over $40
+Step 7. Pick rows by a condition: YOU choose the price
 ==================================================
-SQL:
+SQL (replace ___ with a price you choose, for example 40):
 
-SELECT * FROM shopping_list WHERE price > 40;
+SELECT * FROM shopping_list WHERE price > ___;
+
+The price I chose:
 
 --- Your Output (copy the result table and paste it here) ---
 
