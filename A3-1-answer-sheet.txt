@@ -6,18 +6,9 @@ Name:
 ==================================================
 HOW TO FILL THIS SHEET
 ==================================================
-1. For each Step below, copy the SQL into the left box of SQLite Fiddle
-   (https://sqlite.org/fiddle/) and click Run.
-2. Put the result under "Your Output" for that Step. Both ways are fine;
-   you choose, Step by Step:
-   a) Copy and paste: in the right box, select the result table (from the
-      first corner to the last corner), copy it, and paste it here.
-      The table may look uneven or broken into several lines in your
-      editor. That is fine. Do not fix the lines. Just copy and paste.
-   b) Screenshot: take a picture of the result, name it A3-1-stepN.png
-      (for example A3-1-step3.png), write "see A3-1-step3.png" here,
-      and upload the picture together with this sheet.
-3. Save this file as plain text (UTF-8).
+1. Run each Step's SQL in SQLite Fiddle (https://sqlite.org/fiddle/).
+2. Copy the result from the right box and paste it under "Your Output".
+   An uneven table is fine.
 
 --------------------------------------------------
 EXAMPLE (from a different table, only to show what to copy)
