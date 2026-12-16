@@ -169,11 +169,13 @@ INSERT INTO shopping_list (item, price, quantity) VALUES
   ('Microphone',     60, 1),
   ('Notebook',        3, 5);
 
+SELECT * FROM shopping_list WHERE id > 6;
+
 SELECT COUNT(*) FROM shopping_list;
 
 SELECT SUM(price * quantity), AVG(price * quantity), MAX(price * quantity) FROM shopping_list;
 
---- Your Output (copy both result tables and paste them here) ---
+--- Your Output (copy all three result tables and paste them here) ---
 
 
 
@@ -197,9 +199,11 @@ SQL:
 
 DELETE FROM shopping_list WHERE price < 10;
 
+SELECT * FROM shopping_list;
+
 SELECT COUNT(*) FROM shopping_list;
 
---- Your Output (copy the result table and paste it here) ---
+--- Your Output (copy both result tables and paste them here) ---
 
 
 
