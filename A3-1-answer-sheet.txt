@@ -219,16 +219,14 @@ Nothing to paste here.
 ==================================================
 Step 13. Three questions (two or three sentences each)
 ==================================================
-Question 1. In Step 3 the database worked out Total for every row with one
-line. How did you do the same in Assignment 1-4, and what is one good thing
-about each way?
+Question 1. In Step 3 one command worked out Total for every row. How did you
+do the same in Assignment 1-4, and what is one good thing about each way?
 
 Your answer:
 
 
 
-Question 2. In Step 9 the totals from Step 5 changed even though you did not
-edit them. Why?
+Question 2. In Step 9 the Step 5 command gave new numbers. Why?
 
 Your answer:
 
