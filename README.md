@@ -1,10 +1,10 @@
-# CSCI 8 - Assignment 3-1: Your Shopping List in a Database
+# CSCI 8 - Assignment 4-1: Your Shopping List in a Database
 
 Your Excel shopping list from Assignment 1-4 goes into a database. Then you **read** it
 (the table does not change) and **change** it (the table changes). Every arrow carries its
 Step number and the SQL that does it; every box says what comes out.
 
-- Answer sheet to download and fill in: **[A3-1-answer-sheet.txt](A3-1-answer-sheet.txt)**
+- Answer sheet to download and fill in: **[A4-1-answer-sheet.txt](A4-1-answer-sheet.txt)**
   (open it, then click the **Download raw file** button at the top right).
 - Run every Step in [SQLite Fiddle](https://sqlite.org/fiddle/).
 - The full instructions are on the Canvas assignment page.
@@ -43,7 +43,7 @@ Step number and the SQL that does it; every box says what comes out.
                                                    └──────────┬───────────┘
                  Step 12 Download DB                          ▼
                                                    ┌──────────────────────┐
-                                                   │ A3-1-shopping.db     │
+                                                   │ A4-1-shopping.db     │
                                                    └──────────────────────┘
 ```
 
@@ -155,5 +155,5 @@ prices were under 10.
 
 ### Step 12. Save your database
 
-Click **Download DB** in SQLite Fiddle and rename the file `A3-1-shopping.db`.
+Click **Download DB** in SQLite Fiddle and rename the file `A4-1-shopping.db`.
 It holds the 13 rows from Step 11.

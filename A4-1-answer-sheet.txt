@@ -1,4 +1,4 @@
-CSCI 8 - Assignment 3-1: Your Shopping List in a Database
+CSCI 8 - Assignment 4-1: Your Shopping List in a Database
 ANSWER SHEET
 
 Name:
@@ -203,7 +203,7 @@ SELECT COUNT(*) FROM shopping_list;
 ==================================================
 Step 12. Save your database
 ==================================================
-Click Download DB in SQLite Fiddle and rename the file A3-1-shopping.db.
+Click Download DB in SQLite Fiddle and rename the file A4-1-shopping.db.
 Nothing to paste here.
 
 
